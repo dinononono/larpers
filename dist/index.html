@@ -117,14 +117,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
   --green-hover: #123b2b;
   --line: #bccdc0;
   --paper: #fff;
-  --paper-warm: #fffcf4;
+  --paper-evidence: #fbf8ff;
   --page: #f1f5ee;
   --on-forest: #f7faf4;
   --light-muted: #d8e6d9;
-  --gold: #f6c95b;
-  --gold-hover: #ffdc83;
-  --gold-wash: #fff3d1;
-  --focus: #88530c;
+  --accent: #c9adff;
+  --accent-hover: #dac6ff;
+  --accent-wash: #f1e8fc;
+  --accent-line: #977ab6;
+  --accent-strong: #70459a;
+  --focus: #623990;
   --type: "Montserrat", system-ui, sans-serif;
   --radius: 16px;
   --gutter: clamp(18px, 4vw, 48px);
@@ -163,7 +165,7 @@ a { color: var(--green); text-underline-offset: .22em; }
   width: 41px;
   height: 41px;
   border-radius: 10px;
-  background: var(--gold);
+  background: var(--accent);
   stroke: var(--forest);
   stroke-width: 1.55;
   stroke-linecap: round;
@@ -178,7 +180,7 @@ a { color: var(--green); text-underline-offset: .22em; }
 .hero {
   background: radial-gradient(ellipse at 80% 45%, #265a40 0%, transparent 60%), var(--forest);
   color: var(--on-forest);
-  border-bottom: 4px solid var(--gold);
+  border-bottom: 4px solid var(--accent);
 }
 .hero-inner {
   display: grid;
@@ -188,7 +190,7 @@ a { color: var(--green); text-underline-offset: .22em; }
   padding-block: clamp(32px, 3vw, 43px);
 }
 .wrap { padding-block: clamp(26px, 3.4vw, 46px) 54px; }
-.case-label { display: flex; align-items: center; gap: 11px; color: var(--gold); font-size: .9375rem; font-weight: 730; letter-spacing: .02em; }
+.case-label { display: flex; align-items: center; gap: 11px; color: var(--accent); font-size: .9375rem; font-weight: 730; letter-spacing: .02em; }
 .case-label::before { content: ""; width: 28px; height: 2px; background: currentColor; }
 h1 {
   margin-top: 13px;
@@ -214,8 +216,8 @@ h1 span { display: block; }
 .art-line, .art-mark, .art-spark, .art-arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .art-line { stroke: #b4d1b8; stroke-width: 2; }
 .art-workbook .art-line { stroke: #597963; }
-.art-highlight { fill: var(--gold); }
-.art-mark, .art-arrow, .art-spark { stroke: var(--gold); stroke-width: 3.5; }
+.art-highlight { fill: var(--accent); }
+.art-mark, .art-arrow, .art-spark { stroke: var(--accent); stroke-width: 3.5; }
 .art-spark { stroke-width: 2; }
 
 .workflow {
@@ -258,7 +260,7 @@ h1 span { display: block; }
   font-size: .9375rem;
   font-weight: 780;
 }
-.role[aria-pressed="true"] .role-step { border-color: var(--gold); background: var(--gold); color: var(--forest); }
+.role[aria-pressed="true"] .role-step { border-color: var(--accent); background: var(--accent); color: var(--forest); }
 .role strong { display: block; font-weight: 760; font-size: 1.0625rem; }
 .role small { display: block; font-size: .875rem; margin-top: 4px; color: var(--muted); }
 .role[aria-pressed="true"] small { color: var(--light-muted); }
@@ -287,7 +289,7 @@ h1 span { display: block; }
   border-top: 4px solid var(--green);
   border-radius: var(--radius);
 }
-.card.evidence { background: var(--paper-warm); }
+.card.evidence { background: var(--paper-evidence); }
 .card-heading { margin-bottom: 22px; }
 .card h2 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 750; line-height: 1.17; letter-spacing: -.045em; }
 .caption { margin-top: 10px; color: var(--muted); font-size: .9375rem; overflow-wrap: anywhere; }
@@ -295,13 +297,13 @@ h1 span { display: block; }
   position: relative;
   display: block;
   width: 100%;
-  border: 1px solid #a59a7a;
+  border: 1px solid var(--accent-line);
   border-radius: 10px;
-  background: #f6f3e9;
+  background: #f4eefb;
   padding: 14px;
   cursor: zoom-in;
 }
-.sample:hover { background: var(--gold-wash); border-color: var(--focus); }
+.sample:hover { background: var(--accent-wash); border-color: var(--focus); }
 .sample img, dialog img { display: block; width: 100%; height: auto; }
 .expand {
   position: absolute;
@@ -309,8 +311,8 @@ h1 span { display: block; }
   top: 6px;
   width: 34px;
   height: 34px;
-  background: var(--gold);
-  border: 1px solid #986e25;
+  background: var(--accent);
+  border: 1px solid var(--accent-strong);
   border-radius: 7px;
   padding: 7px;
   stroke: var(--forest);
@@ -334,8 +336,8 @@ h1 span { display: block; }
 .table thead th:first-child { width: 64%; }
 .table tbody th { font-weight: 720; }
 .table small { display: block; margin-top: 3px; color: var(--muted); font-size: .875rem; font-weight: 500; }
-.change th, .change td { background: var(--gold-wash); color: var(--forest); }
-.change th { box-shadow: inset 3px 0 #a16c19; }
+.change th, .change td { background: var(--accent-wash); color: var(--forest); }
+.change th { box-shadow: inset 3px 0 var(--accent-strong); }
 #proposed { font-weight: 780; }
 #controlState, .note { color: var(--muted); }
 .note { margin-top: 16px; font-size: .875rem; }
@@ -350,11 +352,11 @@ h1 span { display: block; }
   background: var(--forest);
   color: var(--on-forest);
   border: 1px solid var(--forest);
-  border-left: 5px solid var(--gold);
+  border-left: 5px solid var(--accent);
   border-radius: var(--radius);
 }
-.action.warn { background: var(--gold-wash); color: #3b280d; border-color: #ba934a; border-left-color: #936017; }
-.action.warn #actionCopy { color: #674308; }
+.action.warn { background: var(--accent-wash); color: #342047; border-color: var(--accent-line); border-left-color: var(--accent-strong); }
+.action.warn #actionCopy { color: #4e3363; }
 .action h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 750; line-height: 1.26; letter-spacing: -.025em; }
 #actionCopy { margin-top: 6px; color: var(--light-muted); font-size: .9375rem; }
 .act-buttons { display: flex; flex-wrap: wrap; justify-content: end; gap: 10px; flex: 0 1 auto; }
@@ -374,9 +376,9 @@ h1 span { display: block; }
 .secondary { background: #fff; border-color: #aabfb0; color: var(--forest); }
 .secondary:hover { background: #f1f6ef; }
 .action .button { min-height: 54px; padding-inline: clamp(17px, 2vw, 27px); }
-.action .button:not(.secondary) { color: var(--forest); background: var(--gold); border-color: var(--gold); }
-.action .button:not(.secondary):hover { background: var(--gold-hover); }
-.action .button:focus-visible { outline-color: var(--gold); }
+.action .button:not(.secondary) { color: var(--forest); background: var(--accent); border-color: var(--accent); }
+.action .button:not(.secondary):hover { background: var(--accent-hover); }
+.action .button:focus-visible { outline-color: var(--accent); }
 
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; color: var(--muted); font-size: .875rem; margin-top: 20px; }
 .files { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); font-size: .875rem; }
