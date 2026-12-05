@@ -12,6 +12,11 @@ Open `dist/index.html` in a browser, or serve it with `python -m http.server 876
 
 The roles are local to one browser session, and the workbook is sample data. [Signed EPA amendment, page 2](https://www.epa.gov/system/files/documents/2025-06/finalma0100153permitmod-2022.pdf#page=2)
 
+## Sample workbooks
+
+- [Before review](tests/fixtures/lee-sample.xlsx) is the original uploadable workbook for Lee, Outfall 001.
+- [After October 2022 approval](examples/lee-2022-10-reviewed.xlsx) was exported by the app. It clears the aluminum entry in `Monthly Report!A2:J2`, preserves the neighboring formulas, and adds the **Permit Change Log**.
+
 ## Develop and verify
 
 Edit `src/layout.html` and `src/styles.css` for the interface. The existing browser workflow is in `src/app.js`. Rebuild the self-contained page with `python build.py`. The build needs only Python 3. Montserrat is bundled for offline use under the [SIL Open Font License](licenses/montserrat-OFL.txt), and fflate 0.8.2 is distributed under its [MIT license](licenses/fflate-MIT.txt).
