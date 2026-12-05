@@ -1,5 +1,6 @@
 """Assemble the offline PermitDesk demo from the checked-in frontend."""
 
+from base64 import b64encode
 from pathlib import Path
 
 
@@ -18,7 +19,10 @@ def replace_once(text, marker, content):
 
 
 layout = read('layout.html')
-styles = f"<style>\n{read('styles.css')}</style>"
+font = b64encode((SRC / 'fonts' / 'montserrat-latin.woff2').read_bytes()).decode('ascii')
+font_license = (ROOT / 'licenses' / 'montserrat-OFL.txt').read_text(encoding='utf-8')
+css = replace_once(read('styles.css'), '__MONTSERRAT_BASE64__', font)
+styles = f"<style>\n/*\n{font_license}*/\n{css}</style>"
 app = replace_once(read('app.js'), '// DEMO_ASSETS\n', read('demo-assets.js'))
 scripts = f"<script>{read('vendor/fflate.js')}</script>\n<script>{app}</script>"
 html = replace_once(layout, '<!-- STYLES -->', styles)

@@ -63,6 +63,12 @@ with sync_playwright() as playwright:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
+    assert page.evaluate("""async () => {
+        const faces = await document.fonts.load('660 54px Montserrat');
+        return faces.some(face => face.family === 'Montserrat' && face.status === 'loaded');
+    }""")
+    for selector in ('h1', '.intro-copy', '#operator', '#month', '#submitReview'):
+        assert page.locator(selector).evaluate("(el) => getComputedStyle(el).fontFamily").startswith('Montserrat')
     desktop_cards = [item.bounding_box() for item in page.locator('.card').all()]
     assert desktop_cards[0]['y'] == desktop_cards[1]['y']
     assert desktop_cards[1]['x'] - (desktop_cards[0]['x'] + desktop_cards[0]['width']) >= 24

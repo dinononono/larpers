@@ -14,7 +14,7 @@ The roles are local to one browser session, and the workbook is sample data. [Si
 
 ## Develop and verify
 
-Edit `src/layout.html` and `src/styles.css` for the interface. The existing browser workflow is in `src/app.js`. Rebuild the self-contained page with `python build.py`. The build needs only Python 3. The bundled fflate 0.8.2 is distributed under its [MIT license](licenses/fflate-MIT.txt).
+Edit `src/layout.html` and `src/styles.css` for the interface. The existing browser workflow is in `src/app.js`. Rebuild the self-contained page with `python build.py`. The build needs only Python 3. Montserrat is bundled for offline use under the [SIL Open Font License](licenses/montserrat-OFL.txt), and fflate 0.8.2 is distributed under its [MIT license](licenses/fflate-MIT.txt).
 
 ```sh
 python build.py
