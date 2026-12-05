@@ -121,11 +121,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
   --page: #f1f5ee;
   --on-forest: #f7faf4;
   --light-muted: #d8e6d9;
-  --accent: #c9adff;
-  --accent-hover: #dac6ff;
-  --accent-wash: #f1e8fc;
-  --accent-line: #977ab6;
-  --accent-strong: #70459a;
+  --accent: #ad8ce6;
+  --accent-solid: #592b8e;
+  --accent-hover: #6939a0;
+  --accent-wash: #e7d9f6;
+  --accent-line: #8d6ab5;
+  --accent-strong: #633494;
   --focus: #623990;
   --type: "Montserrat", system-ui, sans-serif;
   --radius: 16px;
@@ -311,11 +312,11 @@ h1 span { display: block; }
   top: 6px;
   width: 34px;
   height: 34px;
-  background: var(--accent);
-  border: 1px solid var(--accent-strong);
+  background: var(--accent-solid);
+  border: 1px solid var(--accent-solid);
   border-radius: 7px;
   padding: 7px;
-  stroke: var(--forest);
+  stroke: #fff;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -376,7 +377,7 @@ h1 span { display: block; }
 .secondary { background: #fff; border-color: #aabfb0; color: var(--forest); }
 .secondary:hover { background: #f1f6ef; }
 .action .button { min-height: 54px; padding-inline: clamp(17px, 2vw, 27px); }
-.action .button:not(.secondary) { color: var(--forest); background: var(--accent); border-color: var(--accent); }
+.action .button:not(.secondary) { color: #fff; background: var(--accent-solid); border-color: var(--accent); }
 .action .button:not(.secondary):hover { background: var(--accent-hover); }
 .action .button:focus-visible { outline-color: var(--accent); }
 
