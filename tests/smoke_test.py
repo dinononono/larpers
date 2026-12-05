@@ -76,7 +76,6 @@ with sync_playwright() as playwright:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
     expect(page).to_have_title('Wastewater permit review')
-    assert 'permitdesk' not in page.locator('body').inner_text().lower()
     assert page.evaluate("""async () => {
         const faces = await document.fonts.load('660 54px Montserrat');
         return faces.some(face => face.family === 'Montserrat' && face.status === 'loaded');

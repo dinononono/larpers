@@ -116,8 +116,9 @@ function makeWorkbook(){
   const unique=(prefix,used)=>{for(let i=1;;i++){const key=prefix+i;if(!used.has(key))return key;}};
   const rid=unique('rId',new Set(arr(parts.rel,'Relationship').map(x=>x.getAttribute('Id'))));
   const relRoot=parts.rel.documentElement, rb=parts.rel.createElementNS(relRoot.namespaceURI,'Relationship');
-  const path='xl/worksheets/permitdesk-change-log.xml';if(zip[path])throw Error('An audit sheet already exists in this workbook.');
-  relRoot.append(set(rb,{Id:rid,Type:R+'/worksheet',Target:'worksheets/permitdesk-change-log.xml'}));
+  const auditTarget='worksheets/permit-change-log.xml';
+  const path='xl/'+auditTarget;if(zip[path])throw Error('An audit sheet already exists in this workbook.');
+  relRoot.append(set(rb,{Id:rid,Type:R+'/worksheet',Target:auditTarget}));
   const sheet=parts.wb.createElementNS(S,'sheet');
   set(sheet,{name:xlName,sheetId:String(Math.max(0,...parts.sheets.map(s=>Number(s.getAttribute('sheetId'))))+1)});
   sheet.setAttributeNS(R,'r:id',rid);
