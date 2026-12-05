@@ -1,6 +1,6 @@
-# PermitDesk
+# Wastewater permit review
 
-PermitDesk shows how a signed wastewater permit amendment changes the Excel workbook a plant operator already uses. The browser-only demo covers Lee, Massachusetts, permit MA0100153, Outfall 001. It accepts the exact signed Lee amendment and the included Monthly Report layout. It does not parse arbitrary permits, transmit uploads, or file reports.
+This browser-only demo shows how a signed wastewater permit amendment changes the Excel workbook a plant operator already uses. It covers Lee, Massachusetts, permit MA0100153, Outfall 001, and accepts the exact signed Lee amendment and the included Monthly Report layout. It does not parse arbitrary permits, transmit uploads, or file reports.
 
 ## Run the demo
 
@@ -23,4 +23,4 @@ python -m playwright install chromium
 python tests/smoke_test.py
 ```
 
-The smoke tests cover the workflow, input validation, keyboard controls, and responsive layout. They reopen the August and October exports with openpyxl to compare preserved formulas. They do not run Excel's calculation engine. Set `PERMITDESK_CHROMIUM` to an installed Chromium executable if needed.
+The smoke tests cover the workflow, input validation, keyboard controls, and responsive layout. They reopen the August and October exports with openpyxl to compare preserved formulas. They do not run Excel's calculation engine. Set `WORKBOOK_REVIEW_CHROMIUM` to an installed Chromium executable if needed.

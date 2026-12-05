@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153b2e">
-  <title>PermitDesk | Update a reporting workbook</title>
+  <meta name="theme-color" content="#102d23">
+  <title>Wastewater permit review</title>
   <style>
 /*
 Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
@@ -110,18 +110,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.*/
 
 :root {
   color-scheme: light;
-  --ink: #192d24;
-  --muted: #52635a;
-  --forest: #153b2e;
-  --green: #215641;
-  --green-hover: #164232;
-  --line: #d7e1d8;
+  --ink: #17271e;
+  --muted: #3b5145;
+  --forest: #102d23;
+  --green: #194a36;
+  --green-hover: #123b2b;
+  --line: #bccdc0;
   --paper: #fff;
-  --page: #f4f7f2;
-  --sage: #e8f0e6;
-  --focus: #276849;
+  --paper-warm: #fffcf4;
+  --page: #f1f5ee;
+  --on-forest: #f7faf4;
+  --light-muted: #d8e6d9;
+  --gold: #f6c95b;
+  --gold-hover: #ffdc83;
+  --gold-wash: #fff3d1;
+  --focus: #88530c;
   --type: "Montserrat", system-ui, sans-serif;
-  --radius: 14px;
+  --radius: 16px;
   --gutter: clamp(18px, 4vw, 48px);
 }
 
@@ -131,7 +136,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 450 1rem/1.55 var(--type);
+  font: 500 1rem/1.6 var(--type);
 }
 h1, h2, p { margin: 0; }
 button, input, select { font: inherit; }
@@ -144,251 +149,283 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 a { color: var(--green); text-underline-offset: .22em; }
 .container { width: min(100%, 1264px); padding-inline: var(--gutter); margin-inline: auto; }
 
-.top { background: var(--forest); color: #f8fcf7; }
+.top { background: var(--forest); color: var(--on-forest); border-bottom: 1px solid #3a5b4a; }
 .top-inner {
-  min-height: 66px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding-block: 12px;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; font-weight: 740; }
+.brand { display: flex; align-items: center; }
 .brand svg {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  border: 1px solid #648777;
-  background: #254f40;
-  stroke: #e3efe5;
+  width: 41px;
+  height: 41px;
+  border-radius: 10px;
+  background: var(--gold);
+  stroke: var(--forest);
   stroke-width: 1.55;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
   flex: none;
 }
-.context { display: flex; gap: 12px; flex-wrap: wrap; justify-content: end; color: #d2e2d7; font-size: .8125rem; }
-.context strong { color: #f0f8ef; font-weight: 650; }
+.context { display: flex; gap: 12px; flex-wrap: wrap; justify-content: end; color: var(--light-muted); font-size: .875rem; }
+.context strong { color: var(--on-forest); font-weight: 700; }
 .context span { font-variant-numeric: tabular-nums; }
 
-.wrap { padding-block: clamp(32px, 4vw, 48px) 48px; }
-.intro { margin-block-end: clamp(26px, 3vw, 38px); }
-.eyebrow, .field-label {
-  color: var(--green);
-  font-size: .75rem;
-  font-weight: 740;
-  letter-spacing: .075em;
+.hero {
+  background: radial-gradient(ellipse at 80% 45%, #265a40 0%, transparent 60%), var(--forest);
+  color: var(--on-forest);
+  border-bottom: 4px solid var(--gold);
 }
-.eyebrow { text-transform: uppercase; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, .48fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 40px);
+  padding-block: clamp(32px, 3vw, 43px);
+}
+.wrap { padding-block: clamp(26px, 3.4vw, 46px) 54px; }
+.case-label { display: flex; align-items: center; gap: 11px; color: var(--gold); font-size: .9375rem; font-weight: 730; letter-spacing: .02em; }
+.case-label::before { content: ""; width: 28px; height: 2px; background: currentColor; }
 h1 {
-  margin-top: 10px;
-  font-size: clamp(2rem, 5vw, 3.375rem);
-  font-weight: 660;
-  line-height: 1.06;
-  letter-spacing: -.048em;
-  text-wrap: balance;
-  color: var(--forest);
+  margin-top: 13px;
+  font-size: clamp(2.375rem, 5vw, 4.15rem);
+  font-weight: 740;
+  line-height: 1.02;
+  letter-spacing: -.06em;
 }
+h1 span { display: block; }
 .intro-copy {
-  font-size: clamp(.9375rem, 1.45vw, 1.0625rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
   margin-top: 16px;
   max-width: 650px;
-  color: var(--muted);
+  color: var(--light-muted);
 }
+.hero-art { display: block; width: 100%; max-width: 386px; justify-self: end; overflow: visible; }
+.art-grid, .art-ring, .art-arrow, .art-spark { fill: none; }
+.art-grid { stroke: #90b298; opacity: .22; }
+.art-ring { stroke: #a5c6aa; stroke-dasharray: 3 6; opacity: .6; }
+.art-document > :first-child { fill: #286047; stroke: #a6c3a9; stroke-width: 1.5; }
+.art-workbook > :first-child { fill: #e2efdf; stroke: #e2efdf; stroke-width: 2; }
+.art-line, .art-mark, .art-spark, .art-arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.art-line { stroke: #b4d1b8; stroke-width: 2; }
+.art-workbook .art-line { stroke: #597963; }
+.art-highlight { fill: var(--gold); }
+.art-mark, .art-arrow, .art-spark { stroke: var(--gold); stroke-width: 3.5; }
+.art-spark { stroke-width: 2; }
 
 .workflow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(210px, .4fr);
-  gap: clamp(20px, 3vw, 32px);
-  padding: clamp(18px, 2.3vw, 22px) clamp(18px, 2.6vw, 26px);
-  margin-bottom: clamp(24px, 3vw, 34px);
+  gap: clamp(20px, 3vw, 34px);
+  padding: clamp(18px, 2.5vw, 29px);
+  margin-bottom: clamp(26px, 3vw, 36px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
 }
-.field-label { display: block; margin-bottom: 9px; }
-.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field-label { display: block; margin-bottom: 11px; color: var(--green); font-size: .9375rem; font-weight: 760; }
+.roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .role {
-  background: #f8faf7;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: #f5f8f2;
+  border: 1px solid #7f9986;
+  border-radius: 11px;
   color: var(--ink);
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 13px;
-  min-height: 62px;
+  gap: 14px;
+  padding: 13px 16px;
+  min-height: 72px;
   text-align: left;
   line-height: 1.35;
 }
-.role:hover { border-color: #82a08d; }
-.role[aria-pressed="true"] { border-color: #5b856d; background: var(--sage); box-shadow: inset 0 0 0 1px #5b856d; }
+.role:hover { background: #e5eee4; border-color: var(--green); }
+.role[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: var(--on-forest); }
+.role[aria-pressed="true"]:hover { background: var(--green-hover); }
 .role-step {
   flex: none;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid #bfcec3;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #7f9986;
   border-radius: 50%;
   color: var(--green);
-  font-size: .8125rem;
-  font-weight: 750;
+  font-size: .9375rem;
+  font-weight: 780;
 }
-.role[aria-pressed="true"] .role-step { border-color: var(--green); background: var(--green); color: #fff; }
-.role strong { display: block; font-weight: 740; font-size: .9375rem; }
-.role small { display: block; font-size: .8125rem; margin-top: 3px; color: var(--muted); }
+.role[aria-pressed="true"] .role-step { border-color: var(--gold); background: var(--gold); color: var(--forest); }
+.role strong { display: block; font-weight: 760; font-size: 1.0625rem; }
+.role small { display: block; font-size: .875rem; margin-top: 4px; color: var(--muted); }
+.role[aria-pressed="true"] small { color: var(--light-muted); }
 .period { padding-left: clamp(20px, 3vw, 32px); border-left: 1px solid var(--line); }
 .period select {
   width: 100%;
-  min-height: 62px;
+  min-height: 72px;
   appearance: none;
   background: #f8faf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23215641' stroke-width='1.6'/%3E%3C/svg%3E") right 14px center / 18px no-repeat;
   color: var(--ink);
-  border: 1px solid #bccbbf;
-  border-radius: 10px;
-  padding: 10px 40px 10px 14px;
-  font-weight: 620;
+  border: 1px solid #7f9986;
+  border-radius: 11px;
+  padding: 12px 42px 12px 17px;
+  font-size: 1.0625rem;
+  font-weight: 720;
 }
 
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.7vw, 32px); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 2.7vw, 34px); }
 .card {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: clamp(20px, 2.6vw, 28px) clamp(20px, 2.6vw, 32px);
+  padding: clamp(21px, 2.5vw, 30px) clamp(20px, 2.6vw, 33px);
   background: var(--paper);
   border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
   border-radius: var(--radius);
 }
-.card-heading { margin-bottom: 20px; }
-.card h2 { margin-top: 6px; font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
-.caption { margin-top: 8px; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.card.evidence { background: var(--paper-warm); }
+.card-heading { margin-bottom: 22px; }
+.card h2 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 750; line-height: 1.17; letter-spacing: -.045em; }
+.caption { margin-top: 10px; color: var(--muted); font-size: .9375rem; overflow-wrap: anywhere; }
 .sample {
   position: relative;
   display: block;
   width: 100%;
-  border: 1px solid #e0dac9;
-  border-radius: 8px;
-  background: #f8f6ed;
-  padding: 12px;
+  border: 1px solid #a59a7a;
+  border-radius: 10px;
+  background: #f6f3e9;
+  padding: 14px;
   cursor: zoom-in;
 }
-.sample:hover { border-color: #8b9f8e; }
+.sample:hover { background: var(--gold-wash); border-color: var(--focus); }
 .sample img, dialog img { display: block; width: 100%; height: auto; }
 .expand {
   position: absolute;
-  right: 7px;
-  top: 7px;
-  width: 28px;
-  height: 28px;
-  background: #fffdf7;
-  border: 1px solid #d8d5c8;
+  right: 6px;
+  top: 6px;
+  width: 34px;
+  height: 34px;
+  background: var(--gold);
+  border: 1px solid #986e25;
   border-radius: 7px;
-  padding: 5px;
-  stroke: var(--green);
+  padding: 7px;
+  stroke: var(--forest);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
 }
-.captionline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: .8125rem; color: var(--muted); }
-.captionline a { display: inline-flex; align-items: center; gap: 3px; font-weight: 650; }
+.captionline { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 12px; margin-top: 11px; font-size: .875rem; color: var(--muted); }
+.captionline a { display: inline-flex; min-height: 36px; align-items: center; gap: 4px; font-weight: 740; }
 .captionline a svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
+.table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9375rem; }
 .table th, .table td {
-  padding: 11px 10px;
+  padding: 12px 11px;
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
   overflow-wrap: anywhere;
 }
-.table thead th { padding-top: 0; font-size: .75rem; font-weight: 700; color: var(--muted); }
+.table thead th { padding-top: 0; font-size: .8125rem; font-weight: 730; color: var(--muted); }
 .table thead th:first-child { width: 64%; }
-.table tbody th { font-weight: 680; }
-.table small { display: block; margin-top: 2px; color: var(--muted); font-size: .8125rem; font-weight: 450; }
-.change th, .change td { background: #eff5ed; color: var(--forest); }
-#proposed { font-weight: 725; }
+.table tbody th { font-weight: 720; }
+.table small { display: block; margin-top: 3px; color: var(--muted); font-size: .875rem; font-weight: 500; }
+.change th, .change td { background: var(--gold-wash); color: var(--forest); }
+.change th { box-shadow: inset 3px 0 #a16c19; }
+#proposed { font-weight: 780; }
 #controlState, .note { color: var(--muted); }
-.note { margin-top: 14px; font-size: .8125rem; }
+.note { margin-top: 16px; font-size: .875rem; }
 
 .action {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px 24px;
-  padding: clamp(18px, 2.4vw, 26px);
-  margin-top: clamp(22px, 2.7vw, 32px);
-  background: var(--sage);
-  border: 1px solid #c9dbc9;
-  border-left: 4px solid #548269;
-  border-radius: 11px;
+  padding: clamp(22px, 2.6vw, 31px);
+  margin-top: clamp(24px, 2.7vw, 34px);
+  background: var(--forest);
+  color: var(--on-forest);
+  border: 1px solid var(--forest);
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius);
 }
-.action.warn { background: #fbf2e4; border-color: #e4d3b6; border-left-color: #a87337; }
-.action.warn .eyebrow, .action.warn #actionCopy { color: #75501f; }
-.action h2 { margin-top: 4px; font-size: 1.0625rem; font-weight: 720; line-height: 1.3; letter-spacing: -.015em; }
-#actionCopy { margin-top: 5px; color: var(--muted); font-size: .875rem; }
+.action.warn { background: var(--gold-wash); color: #3b280d; border-color: #ba934a; border-left-color: #936017; }
+.action.warn #actionCopy { color: #674308; }
+.action h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 750; line-height: 1.26; letter-spacing: -.025em; }
+#actionCopy { margin-top: 6px; color: var(--light-muted); font-size: .9375rem; }
 .act-buttons { display: flex; flex-wrap: wrap; justify-content: end; gap: 10px; flex: 0 1 auto; }
 .act-buttons:empty, .act-buttons:not(:has(button:not([hidden]))) { display: none; }
 .button {
-  min-height: 44px;
-  padding: 9px 15px;
+  min-height: 52px;
+  padding: 12px 19px;
   border: 1px solid var(--green);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--green);
   color: #fff;
-  font-size: .875rem;
-  font-weight: 720;
+  font-size: .9375rem;
+  font-weight: 770;
 }
 .button:hover { background: var(--green-hover); }
 .button:disabled { background: #e9ede7; color: var(--muted); border-color: var(--line); }
 .secondary { background: #fff; border-color: #aabfb0; color: var(--forest); }
 .secondary:hover { background: #f1f6ef; }
+.action .button { min-height: 54px; padding-inline: clamp(17px, 2vw, 27px); }
+.action .button:not(.secondary) { color: var(--forest); background: var(--gold); border-color: var(--gold); }
+.action .button:not(.secondary):hover { background: var(--gold-hover); }
+.action .button:focus-visible { outline-color: var(--gold); }
 
-.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: .8125rem; margin-top: 18px; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; color: var(--muted); font-size: .875rem; margin-top: 20px; }
 .files { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); font-size: .875rem; }
-.files summary { width: fit-content; padding-block: 8px; color: var(--green); font-weight: 680; }
+.files summary { width: fit-content; min-height: 44px; padding-block: 9px; color: var(--green); font-size: .9375rem; font-weight: 730; }
 .files p { margin-block: 10px; }
 .files p.error { color: #883729; }
 .asset { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; border-bottom: 1px solid var(--line); padding-block: 10px; }
 .asset label { color: var(--ink); font-weight: 650; overflow-wrap: anywhere; }
 .asset small { display: block; color: var(--muted); font-weight: 450; }
 .asset input { width: min(100%, 276px); color: var(--ink); }
-.asset input::file-selector-button { margin-right: 8px; padding: 7px 10px; background: #fff; border: 1px solid #b5c8bb; border-radius: 6px; color: var(--green); cursor: pointer; font: inherit; }
+.asset input::file-selector-button { margin-right: 8px; min-height: 44px; padding: 8px 11px; background: #fff; border: 1px solid #7f9986; border-radius: 8px; color: var(--green); cursor: pointer; font: inherit; }
 dialog { width: min(calc(100% - 32px), 820px); max-height: 92vh; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); }
 dialog::backdrop { background: #142b22a8; }
-dialog h2 { margin-bottom: 12px; font-size: 1.25rem; }
+dialog h2 { margin-bottom: 14px; font-size: 1.375rem; }
 dialog form { margin-top: 14px; text-align: right; }
 
 @media (min-width: 761px) and (max-height: 940px) {
-  .wrap { padding-top: 34px; }
-  .intro { margin-bottom: 32px; }
-  .workflow { padding-block: 18px; }
-  .card { padding-block: 24px; }
-  .action { margin-top: 26px; padding-block: 18px; }
+  .hero-inner { padding-block: 27px; }
+  .hero-art { max-width: 325px; }
+  .wrap { padding-top: 30px; }
+  .workflow { padding-block: 20px; }
+  .card { padding-block: 23px; }
+  .action { margin-top: 27px; padding-block: 20px; }
 }
 
 @media (max-width: 760px) {
   .context { gap: 2px; flex-direction: column; align-items: end; line-height: 1.35; text-align: right; }
-  .workflow { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-  h1 { max-width: 22ch; }
+  .hero-inner, .workflow, .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { display: none; }
+  .workflow { gap: 18px; }
   .period { padding: 0; border: 0; }
-  .period select { min-height: 48px; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .period select { min-height: 58px; }
   .action { flex-direction: column; align-items: stretch; }
   .act-buttons { justify-content: start; }
 }
 
 @media (max-width: 460px) {
-  .top-inner { min-height: 60px; }
-  .context { font-size: .72rem; }
-  .roles { gap: 9px; }
-  .role { gap: 6px; padding-inline: 8px; min-height: 64px; }
-  .role-step { width: 21px; height: 21px; font-size: .75rem; }
-  .role small, .captionline { font-size: .75rem; }
+  .top-inner { min-height: 64px; }
+  h1 { font-size: clamp(2.125rem, 9vw, 2.375rem); }
+  .roles { gap: 10px; }
+  .role { flex-direction: column; align-items: flex-start; gap: 7px; padding: 12px 11px; }
+  .role-step { width: 26px; height: 26px; font-size: .8125rem; }
+  .table th, .table td { padding-inline: 8px; }
   .act-buttons .button { width: 100%; }
   .asset { align-items: flex-start; flex-direction: column; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .role, .sample, .button { transition: background-color 160ms ease, border-color 160ms ease; }
 }
 </style>
 </head>
@@ -400,115 +437,134 @@ dialog form { margin-top: 14px; text-align: right; }
           <path d="M9.5 6.5h9l4 4V24a1.5 1.5 0 0 1-1.5 1.5H9.5A1.5 1.5 0 0 1 8 24V8a1.5 1.5 0 0 1 1.5-1.5Z"/>
           <path d="M18.5 6.5V11H23M12 17l2.5 2.5 4.5-5"/>
         </svg>
-        <span>PermitDesk</span>
       </div>
-      <p class="context"><strong>Lee, Massachusetts</strong><span>MA0100153 · Outfall 001</span></p>
+      <p class="context"><strong>Lee, Massachusetts</strong><span>MA0100153, Outfall 001</span></p>
     </div>
   </header>
 
-  <main class="container wrap">
-    <div class="intro">
-      <p class="eyebrow">Historical permit review</p>
-      <h1>Update the reporting workbook</h1>
-      <p class="intro-copy">Compare the signed Lee amendment with the Excel row it affects, then approve a new workbook for the selected month.</p>
-    </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="intro">
+          <p class="case-label">Historical permit review</p>
+          <h1 id="hero-heading">Update the <span>reporting workbook</span></h1>
+          <p class="intro-copy">Check the signed Lee amendment against the Excel row it affects, then approve a workbook for the reporting month.</p>
+        </div>
+        <svg class="hero-art" viewBox="0 0 360 220" aria-hidden="true" focusable="false">
+          <path class="art-grid" d="M37 35h286M37 73h286M37 111h286M37 149h286M37 187h286M66 21v178M114 21v178M162 21v178M210 21v178M258 21v178M306 21v178"/>
+          <circle class="art-ring" cx="186" cy="110" r="92"/>
+          <g class="art-document" transform="translate(68 31) rotate(-9 54 65)">
+            <path d="M0 12A12 12 0 0 1 12 0h58l39 39v88a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z"/>
+            <path class="art-line" d="M70 0v26a13 13 0 0 0 13 13h26M22 57h64M22 74h55M22 91h43"/>
+            <path class="art-mark" d="m23 111 8 8 15-17"/>
+          </g>
+          <path class="art-arrow" d="M187 78h45m-11-11 11 11-11 11"/>
+          <g class="art-workbook" transform="translate(179 96) rotate(8 66 47)">
+            <rect width="132" height="94" rx="10"/>
+            <path class="art-highlight" d="M2 34h128v23H2Z"/>
+            <path class="art-line" d="M2 33h128M2 57h128M2 75h128M49 33v59M92 33v59M13 16h31"/>
+          </g>
+          <path class="art-spark" d="M302 52h15m-7.5-7.5v15M60 181h13m-6.5-6.5v13"/>
+        </svg>
+      </div>
+    </section>
 
-    <div class="workflow">
-      <div class="role-picker">
-        <div class="field-label" id="role-label">Demo role</div>
-        <div class="roles" role="group" aria-labelledby="role-label">
-          <button type="button" class="role" id="operator" aria-pressed="true">
-            <span class="role-step" aria-hidden="true">1</span>
-            <span><strong>Operator</strong><small>Prepare the workbook</small></span>
-          </button>
-          <button type="button" class="role" id="reviewer" aria-pressed="false">
-            <span class="role-step" aria-hidden="true">2</span>
-            <span><strong>Reviewer</strong><small>Verify and approve</small></span>
-          </button>
+    <div class="container wrap">
+
+      <div class="workflow">
+        <div class="role-picker">
+          <div class="field-label" id="role-label">Demo role</div>
+          <div class="roles" role="group" aria-labelledby="role-label">
+            <button type="button" class="role" id="operator" aria-pressed="true">
+              <span class="role-step" aria-hidden="true">1</span>
+              <span><strong>Operator</strong><small>Prepare the workbook</small></span>
+            </button>
+            <button type="button" class="role" id="reviewer" aria-pressed="false">
+              <span class="role-step" aria-hidden="true">2</span>
+              <span><strong>Reviewer</strong><small>Verify and approve</small></span>
+            </button>
+          </div>
+        </div>
+        <div class="period">
+          <label class="field-label" for="month">Reporting month</label>
+          <select id="month">
+            <option>August 2022</option>
+            <option>September 2022</option>
+            <option selected>October 2022</option>
+          </select>
         </div>
       </div>
-      <div class="period">
-        <label class="field-label" for="month">Reporting month</label>
-        <select id="month">
-          <option>August 2022</option>
-          <option>September 2022</option>
-          <option selected>October 2022</option>
-        </select>
-      </div>
-    </div>
 
-    <div class="grid">
-      <section class="card" aria-labelledby="evidence-heading">
-        <div class="card-heading">
-          <p class="eyebrow">Permit evidence</p>
-          <h2 id="evidence-heading">What the permit says</h2>
-          <p class="caption">The signed amendment removes the monthly aluminum entry effective September 27, 2022.</p>
+      <div class="grid">
+        <section class="card evidence" aria-labelledby="evidence-heading">
+          <div class="card-heading">
+            <h2 id="evidence-heading">What the permit says</h2>
+            <p class="caption">The signed amendment removes the monthly aluminum entry effective September 27, 2022.</p>
+          </div>
+          <button class="sample" id="zoom" type="button" aria-label="Enlarge the permit excerpt" aria-haspopup="dialog">
+            <img id="snippet" alt="The signed permit amendment with the struck-out aluminum line outlined.">
+            <svg class="expand" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M12 3h5v5m-5 9h5v-5M8 3H3v5m5 9H3v-5"/>
+            </svg>
+          </button>
+          <div class="captionline">
+            <span>Signed amendment, page 2</span>
+            <a href="https://www.epa.gov/system/files/documents/2025-06/finalma0100153permitmod-2022.pdf#page=2" target="_blank" rel="noopener">Read the EPA original
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5m-5 0h5v5"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="workbook-heading">
+          <div class="card-heading">
+            <h2 id="workbook-heading">What changes in Excel</h2>
+            <p class="caption" id="workfile">lee-sample.xlsx · Monthly Report</p>
+          </div>
+          <table class="table" aria-labelledby="workbook-heading">
+            <thead><tr><th scope="col">Current workbook entry</th><th scope="col">After update</th></tr></thead>
+            <tbody>
+              <tr class="change"><th scope="row">Total aluminum<small>Monthly average, row <span id="row">2</span></small></th><td id="proposed">Removed</td></tr>
+              <tr><th scope="row" id="controlLabel">Total suspended solids</th><td id="controlState">Unchanged</td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="formula">The neighboring formula stays in place.</p>
+        </section>
+      </div>
+
+      <section class="action" id="action" aria-labelledby="actionTitle">
+        <div class="action-description" aria-live="polite" aria-atomic="true">
+          <h2 id="actionTitle">Ready to send for review</h2>
+          <p id="actionCopy">October is the first full month after the permit changed.</p>
         </div>
-        <button class="sample" id="zoom" type="button" aria-label="Enlarge the permit excerpt" aria-haspopup="dialog">
-          <img id="snippet" alt="The signed permit amendment with the struck-out aluminum line outlined.">
-          <svg class="expand" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M12 3h5v5m-5 9h5v-5M8 3H3v5m5 9H3v-5"/>
-          </svg>
-        </button>
-        <div class="captionline">
-          <span>Signed amendment · page 2</span>
-          <a href="https://www.epa.gov/system/files/documents/2025-06/finalma0100153permitmod-2022.pdf#page=2" target="_blank" rel="noopener">Read the EPA original
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5m-5 0h5v5"/></svg>
-          </a>
+        <div class="act-buttons">
+          <button type="button" class="button" id="submitReview">Send for review</button>
+          <button type="button" class="button" id="openReviewer" hidden>Switch to reviewer</button>
+          <button type="button" class="button" id="approve" hidden>Approve and download Excel</button>
+          <button type="button" class="button secondary" id="sendBack" hidden>Return to operator</button>
+          <button type="button" class="button" id="download" hidden>Download Excel again</button>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="workbook-heading">
-        <div class="card-heading">
-          <p class="eyebrow">Workbook impact</p>
-          <h2 id="workbook-heading">What changes in Excel</h2>
-          <p class="caption" id="workfile">lee-sample.xlsx · Monthly Report</p>
+      <footer class="foot">
+        <p>The original workbook stays unchanged.</p>
+        <p>Demo roles only. No accounts or shared queue.</p>
+      </footer>
+
+      <details class="files" id="files">
+        <summary>Use different files</summary>
+        <p>The demo is already loaded. You can also upload the signed Lee PDF and a workbook with the same layout.</p>
+        <div class="asset">
+          <label for="pdf">Permit amendment<small id="permitName">Verified EPA Lee amendment</small></label>
+          <input id="pdf" type="file" aria-label="Upload signed amendment PDF" accept="application/pdf,.pdf">
         </div>
-        <table class="table" aria-labelledby="workbook-heading">
-          <thead><tr><th scope="col">Current workbook entry</th><th scope="col">After update</th></tr></thead>
-          <tbody>
-            <tr class="change"><th scope="row">Total aluminum<small>Monthly average · row <span id="row">2</span></small></th><td id="proposed">Removed</td></tr>
-            <tr><th scope="row" id="controlLabel">Total suspended solids</th><td id="controlState">Unchanged</td></tr>
-          </tbody>
-        </table>
-        <p class="note" id="formula">The neighboring formula stays in place.</p>
-      </section>
+        <div class="asset">
+          <label for="xlsx">Monthly workbook<small id="fileName">lee-sample.xlsx</small></label>
+          <input id="xlsx" type="file" aria-label="Upload monthly workbook" accept=".xlsx">
+        </div>
+        <p id="inputMessage" role="status">Demo files are loaded.</p>
+        <button class="button secondary" type="button" id="reset">Restore demo files</button>
+      </details>
     </div>
-
-    <div class="action" id="action">
-      <div class="action-description" aria-live="polite" aria-atomic="true">
-        <p class="eyebrow">Review status</p>
-        <h2 id="actionTitle">Ready to send for review</h2>
-        <p id="actionCopy">October is the first full month after the permit changed.</p>
-      </div>
-      <div class="act-buttons">
-        <button type="button" class="button" id="submitReview">Send for review</button>
-        <button type="button" class="button" id="openReviewer" hidden>Switch to reviewer</button>
-        <button type="button" class="button" id="approve" hidden>Approve and download Excel</button>
-        <button type="button" class="button secondary" id="sendBack" hidden>Return to operator</button>
-        <button type="button" class="button" id="download" hidden>Download Excel again</button>
-      </div>
-    </div>
-
-    <footer class="foot">
-      <p>The original workbook stays unchanged.</p>
-      <p>Demo roles only. No accounts or shared queue.</p>
-    </footer>
-
-    <details class="files" id="files">
-      <summary>Use different files</summary>
-      <p>The demo is already loaded. You can also upload the signed Lee PDF and a workbook with the same layout.</p>
-      <div class="asset">
-        <label for="pdf">Permit amendment<small id="permitName">Verified EPA Lee amendment</small></label>
-        <input id="pdf" type="file" aria-label="Upload signed amendment PDF" accept="application/pdf,.pdf">
-      </div>
-      <div class="asset">
-        <label for="xlsx">Monthly workbook<small id="fileName">lee-sample.xlsx</small></label>
-        <input id="xlsx" type="file" aria-label="Upload monthly workbook" accept=".xlsx">
-      </div>
-      <p id="inputMessage" role="status">Demo files are loaded.</p>
-      <button class="button secondary" type="button" id="reset">Restore demo files</button>
-    </details>
   </main>
 
   <dialog id="proof" aria-labelledby="proofTitle">

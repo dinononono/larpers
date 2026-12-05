@@ -1,4 +1,4 @@
-"""Assemble the offline PermitDesk demo from the checked-in frontend."""
+"""Assemble the offline workbook review demo from the checked-in frontend."""
 
 from base64 import b64encode
 from pathlib import Path

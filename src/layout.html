@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153b2e">
-  <title>PermitDesk | Update a reporting workbook</title>
+  <meta name="theme-color" content="#102d23">
+  <title>Wastewater permit review</title>
   <!-- STYLES -->
 </head>
 <body>
@@ -15,115 +15,134 @@
           <path d="M9.5 6.5h9l4 4V24a1.5 1.5 0 0 1-1.5 1.5H9.5A1.5 1.5 0 0 1 8 24V8a1.5 1.5 0 0 1 1.5-1.5Z"/>
           <path d="M18.5 6.5V11H23M12 17l2.5 2.5 4.5-5"/>
         </svg>
-        <span>PermitDesk</span>
       </div>
-      <p class="context"><strong>Lee, Massachusetts</strong><span>MA0100153 · Outfall 001</span></p>
+      <p class="context"><strong>Lee, Massachusetts</strong><span>MA0100153, Outfall 001</span></p>
     </div>
   </header>
 
-  <main class="container wrap">
-    <div class="intro">
-      <p class="eyebrow">Historical permit review</p>
-      <h1>Update the reporting workbook</h1>
-      <p class="intro-copy">Compare the signed Lee amendment with the Excel row it affects, then approve a new workbook for the selected month.</p>
-    </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="intro">
+          <p class="case-label">Historical permit review</p>
+          <h1 id="hero-heading">Update the <span>reporting workbook</span></h1>
+          <p class="intro-copy">Check the signed Lee amendment against the Excel row it affects, then approve a workbook for the reporting month.</p>
+        </div>
+        <svg class="hero-art" viewBox="0 0 360 220" aria-hidden="true" focusable="false">
+          <path class="art-grid" d="M37 35h286M37 73h286M37 111h286M37 149h286M37 187h286M66 21v178M114 21v178M162 21v178M210 21v178M258 21v178M306 21v178"/>
+          <circle class="art-ring" cx="186" cy="110" r="92"/>
+          <g class="art-document" transform="translate(68 31) rotate(-9 54 65)">
+            <path d="M0 12A12 12 0 0 1 12 0h58l39 39v88a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z"/>
+            <path class="art-line" d="M70 0v26a13 13 0 0 0 13 13h26M22 57h64M22 74h55M22 91h43"/>
+            <path class="art-mark" d="m23 111 8 8 15-17"/>
+          </g>
+          <path class="art-arrow" d="M187 78h45m-11-11 11 11-11 11"/>
+          <g class="art-workbook" transform="translate(179 96) rotate(8 66 47)">
+            <rect width="132" height="94" rx="10"/>
+            <path class="art-highlight" d="M2 34h128v23H2Z"/>
+            <path class="art-line" d="M2 33h128M2 57h128M2 75h128M49 33v59M92 33v59M13 16h31"/>
+          </g>
+          <path class="art-spark" d="M302 52h15m-7.5-7.5v15M60 181h13m-6.5-6.5v13"/>
+        </svg>
+      </div>
+    </section>
 
-    <div class="workflow">
-      <div class="role-picker">
-        <div class="field-label" id="role-label">Demo role</div>
-        <div class="roles" role="group" aria-labelledby="role-label">
-          <button type="button" class="role" id="operator" aria-pressed="true">
-            <span class="role-step" aria-hidden="true">1</span>
-            <span><strong>Operator</strong><small>Prepare the workbook</small></span>
-          </button>
-          <button type="button" class="role" id="reviewer" aria-pressed="false">
-            <span class="role-step" aria-hidden="true">2</span>
-            <span><strong>Reviewer</strong><small>Verify and approve</small></span>
-          </button>
+    <div class="container wrap">
+
+      <div class="workflow">
+        <div class="role-picker">
+          <div class="field-label" id="role-label">Demo role</div>
+          <div class="roles" role="group" aria-labelledby="role-label">
+            <button type="button" class="role" id="operator" aria-pressed="true">
+              <span class="role-step" aria-hidden="true">1</span>
+              <span><strong>Operator</strong><small>Prepare the workbook</small></span>
+            </button>
+            <button type="button" class="role" id="reviewer" aria-pressed="false">
+              <span class="role-step" aria-hidden="true">2</span>
+              <span><strong>Reviewer</strong><small>Verify and approve</small></span>
+            </button>
+          </div>
+        </div>
+        <div class="period">
+          <label class="field-label" for="month">Reporting month</label>
+          <select id="month">
+            <option>August 2022</option>
+            <option>September 2022</option>
+            <option selected>October 2022</option>
+          </select>
         </div>
       </div>
-      <div class="period">
-        <label class="field-label" for="month">Reporting month</label>
-        <select id="month">
-          <option>August 2022</option>
-          <option>September 2022</option>
-          <option selected>October 2022</option>
-        </select>
-      </div>
-    </div>
 
-    <div class="grid">
-      <section class="card" aria-labelledby="evidence-heading">
-        <div class="card-heading">
-          <p class="eyebrow">Permit evidence</p>
-          <h2 id="evidence-heading">What the permit says</h2>
-          <p class="caption">The signed amendment removes the monthly aluminum entry effective September 27, 2022.</p>
+      <div class="grid">
+        <section class="card evidence" aria-labelledby="evidence-heading">
+          <div class="card-heading">
+            <h2 id="evidence-heading">What the permit says</h2>
+            <p class="caption">The signed amendment removes the monthly aluminum entry effective September 27, 2022.</p>
+          </div>
+          <button class="sample" id="zoom" type="button" aria-label="Enlarge the permit excerpt" aria-haspopup="dialog">
+            <img id="snippet" alt="The signed permit amendment with the struck-out aluminum line outlined.">
+            <svg class="expand" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M12 3h5v5m-5 9h5v-5M8 3H3v5m5 9H3v-5"/>
+            </svg>
+          </button>
+          <div class="captionline">
+            <span>Signed amendment, page 2</span>
+            <a href="https://www.epa.gov/system/files/documents/2025-06/finalma0100153permitmod-2022.pdf#page=2" target="_blank" rel="noopener">Read the EPA original
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5m-5 0h5v5"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="workbook-heading">
+          <div class="card-heading">
+            <h2 id="workbook-heading">What changes in Excel</h2>
+            <p class="caption" id="workfile">lee-sample.xlsx · Monthly Report</p>
+          </div>
+          <table class="table" aria-labelledby="workbook-heading">
+            <thead><tr><th scope="col">Current workbook entry</th><th scope="col">After update</th></tr></thead>
+            <tbody>
+              <tr class="change"><th scope="row">Total aluminum<small>Monthly average, row <span id="row">2</span></small></th><td id="proposed">Removed</td></tr>
+              <tr><th scope="row" id="controlLabel">Total suspended solids</th><td id="controlState">Unchanged</td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="formula">The neighboring formula stays in place.</p>
+        </section>
+      </div>
+
+      <section class="action" id="action" aria-labelledby="actionTitle">
+        <div class="action-description" aria-live="polite" aria-atomic="true">
+          <h2 id="actionTitle">Ready to send for review</h2>
+          <p id="actionCopy">October is the first full month after the permit changed.</p>
         </div>
-        <button class="sample" id="zoom" type="button" aria-label="Enlarge the permit excerpt" aria-haspopup="dialog">
-          <img id="snippet" alt="The signed permit amendment with the struck-out aluminum line outlined.">
-          <svg class="expand" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M12 3h5v5m-5 9h5v-5M8 3H3v5m5 9H3v-5"/>
-          </svg>
-        </button>
-        <div class="captionline">
-          <span>Signed amendment · page 2</span>
-          <a href="https://www.epa.gov/system/files/documents/2025-06/finalma0100153permitmod-2022.pdf#page=2" target="_blank" rel="noopener">Read the EPA original
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5m-5 0h5v5"/></svg>
-          </a>
+        <div class="act-buttons">
+          <button type="button" class="button" id="submitReview">Send for review</button>
+          <button type="button" class="button" id="openReviewer" hidden>Switch to reviewer</button>
+          <button type="button" class="button" id="approve" hidden>Approve and download Excel</button>
+          <button type="button" class="button secondary" id="sendBack" hidden>Return to operator</button>
+          <button type="button" class="button" id="download" hidden>Download Excel again</button>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="workbook-heading">
-        <div class="card-heading">
-          <p class="eyebrow">Workbook impact</p>
-          <h2 id="workbook-heading">What changes in Excel</h2>
-          <p class="caption" id="workfile">lee-sample.xlsx · Monthly Report</p>
+      <footer class="foot">
+        <p>The original workbook stays unchanged.</p>
+        <p>Demo roles only. No accounts or shared queue.</p>
+      </footer>
+
+      <details class="files" id="files">
+        <summary>Use different files</summary>
+        <p>The demo is already loaded. You can also upload the signed Lee PDF and a workbook with the same layout.</p>
+        <div class="asset">
+          <label for="pdf">Permit amendment<small id="permitName">Verified EPA Lee amendment</small></label>
+          <input id="pdf" type="file" aria-label="Upload signed amendment PDF" accept="application/pdf,.pdf">
         </div>
-        <table class="table" aria-labelledby="workbook-heading">
-          <thead><tr><th scope="col">Current workbook entry</th><th scope="col">After update</th></tr></thead>
-          <tbody>
-            <tr class="change"><th scope="row">Total aluminum<small>Monthly average · row <span id="row">2</span></small></th><td id="proposed">Removed</td></tr>
-            <tr><th scope="row" id="controlLabel">Total suspended solids</th><td id="controlState">Unchanged</td></tr>
-          </tbody>
-        </table>
-        <p class="note" id="formula">The neighboring formula stays in place.</p>
-      </section>
+        <div class="asset">
+          <label for="xlsx">Monthly workbook<small id="fileName">lee-sample.xlsx</small></label>
+          <input id="xlsx" type="file" aria-label="Upload monthly workbook" accept=".xlsx">
+        </div>
+        <p id="inputMessage" role="status">Demo files are loaded.</p>
+        <button class="button secondary" type="button" id="reset">Restore demo files</button>
+      </details>
     </div>
-
-    <div class="action" id="action">
-      <div class="action-description" aria-live="polite" aria-atomic="true">
-        <p class="eyebrow">Review status</p>
-        <h2 id="actionTitle">Ready to send for review</h2>
-        <p id="actionCopy">October is the first full month after the permit changed.</p>
-      </div>
-      <div class="act-buttons">
-        <button type="button" class="button" id="submitReview">Send for review</button>
-        <button type="button" class="button" id="openReviewer" hidden>Switch to reviewer</button>
-        <button type="button" class="button" id="approve" hidden>Approve and download Excel</button>
-        <button type="button" class="button secondary" id="sendBack" hidden>Return to operator</button>
-        <button type="button" class="button" id="download" hidden>Download Excel again</button>
-      </div>
-    </div>
-
-    <footer class="foot">
-      <p>The original workbook stays unchanged.</p>
-      <p>Demo roles only. No accounts or shared queue.</p>
-    </footer>
-
-    <details class="files" id="files">
-      <summary>Use different files</summary>
-      <p>The demo is already loaded. You can also upload the signed Lee PDF and a workbook with the same layout.</p>
-      <div class="asset">
-        <label for="pdf">Permit amendment<small id="permitName">Verified EPA Lee amendment</small></label>
-        <input id="pdf" type="file" aria-label="Upload signed amendment PDF" accept="application/pdf,.pdf">
-      </div>
-      <div class="asset">
-        <label for="xlsx">Monthly workbook<small id="fileName">lee-sample.xlsx</small></label>
-        <input id="xlsx" type="file" aria-label="Upload monthly workbook" accept=".xlsx">
-      </div>
-      <p id="inputMessage" role="status">Demo files are loaded.</p>
-      <button class="button secondary" type="button" id="reset">Restore demo files</button>
-    </details>
   </main>
 
   <dialog id="proof" aria-labelledby="proofTitle">

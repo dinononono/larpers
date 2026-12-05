@@ -53,22 +53,41 @@ def verify_export(page, month, expected_filename):
     wb.close()
 
 
+def text_contrast(page, text, background):
+    def luminance(css_rgb):
+        channels = [int(v) / 255 for v in re.findall(r'\d+', css_rgb)[:3]]
+        linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in channels]
+        return sum(v * weight for v, weight in zip(linear, (.2126, .7152, .0722)))
+
+    foreground_rgb = page.locator(text).evaluate('(el) => getComputedStyle(el).color')
+    background_rgb = page.locator(background).evaluate('(el) => getComputedStyle(el).backgroundColor')
+    lo, hi = sorted((luminance(foreground_rgb), luminance(background_rgb)))
+    return (hi + .05) / (lo + .05)
+
+
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=DEMO.parent))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/{DEMO.name}'
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=os.environ.get('PERMITDESK_CHROMIUM'))
+    browser = playwright.chromium.launch(executable_path=os.environ.get('WORKBOOK_REVIEW_CHROMIUM'))
     page = browser.new_page(accept_downloads=True)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
+    expect(page).to_have_title('Wastewater permit review')
+    assert 'permitdesk' not in page.locator('body').inner_text().lower()
     assert page.evaluate("""async () => {
         const faces = await document.fonts.load('660 54px Montserrat');
         return faces.some(face => face.family === 'Montserrat' && face.status === 'loaded');
     }""")
     for selector in ('h1', '.intro-copy', '#operator', '#month', '#submitReview'):
         assert page.locator(selector).evaluate("(el) => getComputedStyle(el).fontFamily").startswith('Montserrat')
+    for selector, minimum in (('#operator', 72), ('#month', 72), ('#submitReview', 54)):
+        assert page.locator(selector).bounding_box()['height'] >= minimum
+    for copy, surface in (('#submitReview', '#submitReview'), ('#operator small', '#operator'),
+                          ('#actionCopy', '#action'), ('#proposed', '#proposed')):
+        assert text_contrast(page, copy, surface) >= 4.5, (copy, surface)
     desktop_cards = [item.bounding_box() for item in page.locator('.card').all()]
     assert desktop_cards[0]['y'] == desktop_cards[1]['y']
     assert desktop_cards[1]['x'] - (desktop_cards[0]['x'] + desktop_cards[0]['width']) >= 24
@@ -79,6 +98,7 @@ with sync_playwright() as playwright:
     page.locator('#operator').click()
     page.locator('#month').select_option(label='September 2022')
     expect(page.locator('#actionTitle')).to_contain_text('manual check')
+    assert text_contrast(page, '#actionCopy', '#action') >= 4.5
     expect(page.locator('#submitReview')).to_be_hidden()
     page.locator('#reviewer').click()
     expect(page.locator('#approve')).to_be_hidden()
