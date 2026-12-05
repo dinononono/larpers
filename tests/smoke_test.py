@@ -71,7 +71,7 @@ url = f'http://127.0.0.1:{server.server_port}/{DEMO.name}'
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get('WORKBOOK_REVIEW_CHROMIUM'))
-    page = browser.new_page(accept_downloads=True)
+    page = browser.new_page(accept_downloads=True, viewport={'width': 1440, 'height': 900})
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
@@ -83,7 +83,7 @@ with sync_playwright() as playwright:
     }""")
     for selector in ('h1', '.intro-copy', '#operator', '#month', '#submitReview'):
         assert page.locator(selector).evaluate("(el) => getComputedStyle(el).fontFamily").startswith('Montserrat')
-    for selector, minimum in (('#operator', 72), ('#month', 72), ('#submitReview', 54)):
+    for selector, minimum in (('#operator', 84), ('#month', 84), ('#submitReview', 64)):
         assert page.locator(selector).bounding_box()['height'] >= minimum
     for copy, surface in (('#submitReview', '#submitReview'), ('#operator small', '#operator'),
                           ('#actionCopy', '#action'), ('#proposed', '#proposed')):
@@ -91,6 +91,14 @@ with sync_playwright() as playwright:
     desktop_cards = [item.bounding_box() for item in page.locator('.card').all()]
     assert desktop_cards[0]['y'] == desktop_cards[1]['y']
     assert desktop_cards[1]['x'] - (desktop_cards[0]['x'] + desktop_cards[0]['width']) >= 24
+    assert desktop_cards[1]['x'] + desktop_cards[1]['width'] - desktop_cards[0]['x'] >= 1300
+    page.locator('#zoom').click()
+    proof = page.get_by_role('dialog')
+    expect(proof).to_be_visible()
+    assert proof.bounding_box()['width'] >= 1200
+    expect(proof.get_by_role('button', name='Close')).to_be_focused()
+    page.keyboard.press('Escape')
+    expect(proof).to_be_hidden()
     page.locator('#reviewer').click()
     expect(page.locator('#actionTitle')).to_have_text('Waiting for the operator')
     for button in ('#approve', '#download'):
